@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Jonathan Hayes | Academic Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables - Academic Theme */
+        :root {
+            --primary-blue: #1a4b8c;
+            --secondary-blue: #2a6fc9;
+            --light-blue: #e8f4ff;
+            --accent-gold: #b38b2d;
+            --dark-text: #333333;
+            --light-text: #ffffff;
+            --gray-bg: #f5f7fa;
+            --border-color: #e1e8f0;
+            --white: #ffffff;
+            --paper: #f9f7f2;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--dark-text);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            color: var(--dark-text);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: var(--primary-blue);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-blue);
+        }
+
+        .cta-button {
+            background-color: var(--accent-gold);
+            color: var(--light-text);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #9a7726;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+            background-size: cover;
+            color: var(--dark-text);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .secondary-button:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        .about-stats {
+            display: flex;
+            margin-top: 30px;
+            gap: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Research Section */
+        .research {
+            padding: 80px 0;
+            background-color: var(--paper);
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .research-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .research-icon {
+            font-size: 40px;
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+        }
+
+        .research-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* Publications Section */
+        .publications {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .publication-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .publication-item:hover {
+            transform: scale(1.03);
+        }
+
+        .publication-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .publication-content {
+            padding: 20px;
+        }
+
+        .publication-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .publication-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .publication-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Teaching Section */
+        .teaching {
+            padding: 80px 0;
+            background-color: var(--paper);
+        }
+
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .teaching-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .teaching-icon {
+            font-size: 40px;
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+        }
+
+        .teaching-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-blue);
+            margin-right: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary-blue);
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Education Section */
+        .education {
+            padding: 80px 0;
+            background-color: var(--paper);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .education-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .education-icon {
+            font-size: 50px;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+        }
+
+        .education-item h3 {
+            font-size: 18px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .education-item p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+            color: var(--light-text);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d2b4e;
+            color: var(--light-text);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #b0c4de;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--light-text);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0c4de;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons button {
+                width: 100%;
+                max-width: 250px;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo fade-in">
+                <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                <span>Dr. Jonathan Hayes</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="fade-in" style="transition-delay: 0.1s"><a href="#">Home</a></li>
+                    <li class="fade-in" style="transition-delay: 0.2s"><a href="#">Research</a></li>
+                    <li class="fade-in" style="transition-delay: 0.3s"><a href="#">Publications</a></li>
+                    <li class="fade-in" style="transition-delay: 0.4s"><a href="#">Teaching</a></li>
+                    <li class="fade-in" style="transition-delay: 0.5s"><a href="#">CV</a></li>
+                    <li class="fade-in" style="transition-delay: 0.6s"><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button fade-in" style="transition-delay: 0.7s">Schedule Consultation</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Professor of Cognitive Neuroscience</h1>
+            <p class="fade-in" style="transition-delay: 0.2s">Exploring the frontiers of human cognition, memory, and decision-making through interdisciplinary research and innovative teaching.</p>
+            <div class="hero-buttons">
+                <button class="cta-button fade-in" style="transition-delay: 0.4s">View Research</button>
+                <button class="secondary-button fade-in" style="transition-delay: 0.5s">Download CV</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dr. Jonathan Hayes">
+                </div>
+                <div class="about-content">
+                    <div class="section-title fade-in">
+                        <h2>About Me</h2>
+                        <p>Dedicated educator and researcher with a passion for understanding the human mind.</p>
+                    </div>
+                    <div class="fade-in" style="transition-delay: 0.2s">
+                        <p>I am a Professor of Cognitive Neuroscience at Stanford University, where I direct the Cognitive Dynamics Laboratory. My research focuses on the neural mechanisms underlying memory formation, decision-making, and cognitive control.</p>
+                        <p>With over 15 years of academic experience, I've published extensively in top-tier journals and received numerous awards for both research and teaching excellence. My work bridges experimental psychology, neuroscience, and computational modeling to advance our understanding of human cognition.</p>
+                    </div>
+                    <div class="about-stats fade-in" style="transition-delay: 0.4s">
+                        <div class="stat">
+                            <span class="stat-number">60+</span>
+                            <span class="stat-label">Publications</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Years Teaching</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Research Grants</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="research">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Research Areas</h2>
+                <p class="fade-in" style="transition-delay: 0.2s">Interdisciplinary approaches to understanding human cognition.</p>
+            </div>
+            <div class="research-grid">
+                <div class="research-card fade-in" style="transition-delay: 0.3s">
+                    <div class="research-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Memory Systems</h3>
+                    <p>Investigating the neural basis of episodic and semantic memory, and their interactions in healthy and clinical populations.</p>
+                </div>
+                <div class="research-card fade-in" style="transition-delay: 0.4s">
+                    <div class="research-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Decision Neuroscience</h3>
+                    <p>Exploring how the brain evaluates options, makes decisions, and learns from outcomes using fMRI and computational modeling.</p>
+                </div>
+                <div class="research-card fade-in" style="transition-delay: 0.5s">
+                    <div class="research-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Cognitive Control</h3>
+                    <p>Studying the neural mechanisms that enable flexible behavior and goal-directed action in complex environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Selected Publications</h2>
+                <p class="fade-in" style="transition-delay: 0.2s">Recent and influential works in cognitive neuroscience.</p>
+            </div>
+            <div class="publications-grid">
+                <div class="publication-item fade-in" style="transition-delay: 0.3s">
+                    <div class="publication-image" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="publication-content">
+                        <h3>Neural Correlates of Decision Uncertainty</h3>
+                        <p>This study examines how the brain represents and processes uncertainty during complex decision-making tasks.</p>
+                        <div class="publication-meta">
+                            <span>Nature Neuroscience, 2022</span>
+                            <span><i class="fas fa-download"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="publication-item fade-in" style="transition-delay: 0.4s">
+                    <div class="publication-image" style="background-image: url('https://images.unsplash.com/photo-1554475900-0e0358524dbe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="publication-content">
+                        <h3>Memory Reconsolidation Dynamics</h3>
+                        <p>Investigating how memories are updated and modified through reconsolidation processes in the human brain.</p>
+                        <div class="publication-meta">
+                            <span>Science, 2021</span>
+                            <span><i class="fas fa-download"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="publication-item fade-in" style="transition-delay: 0.5s">
+                    <div class="publication-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="publication-content">
+                        <h3>Prefrontal Cortex and Cognitive Control</h3>
+                        <p>A comprehensive review of prefrontal cortex functions in guiding goal-directed behavior and executive functions.</p>
+                        <div class="publication-meta">
+                            <span>Annual Review of Neuroscience, 2020</span>
+                            <span><i class="fas fa-download"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Section -->
+    <section class="teaching">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Teaching & Mentoring</h2>
+                <p class="fade-in" style="transition-delay: 0.2s">Courses and educational initiatives.</p>
+            </div>
+            <div class="teaching-grid">
+                <div class="teaching-card fade-in" style="transition-delay: 0.3s">
+                    <div class="teaching-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>Cognitive Neuroscience</h3>
+                    <p>Graduate and undergraduate courses covering the neural basis of perception, attention, memory, and decision-making.</p>
+                </div>
+                <div class="teaching-card fade-in" style="transition-delay: 0.4s">
+                    <div class="teaching-icon"><i class="fas fa-users"></i></div>
+                    <h3>Research Methods</h3>
+                    <p>Hands-on training in neuroimaging, computational modeling, and experimental design for cognitive research.</p>
+                </div>
+                <div class="teaching-card fade-in" style="transition-delay: 0.5s">
+                    <div class="teaching-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <h3>Graduate Mentoring</h3>
+                    <p>Supervising PhD students and postdoctoral fellows in developing independent research programs in cognitive science.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Student & Colleague Testimonials</h2>
+                <p class="fade-in" style="transition-delay: 0.2s">Feedback from students and academic peers.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in" style="transition-delay: 0.3s">
+                    <div class="testimonial-text">
+                        "Dr. Hayes' Cognitive Neuroscience course transformed my understanding of the field. His ability to explain complex concepts with clarity and enthusiasm is remarkable. He genuinely cares about his students' learning and success."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <p>PhD Candidate, Neuroscience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in" style="transition-delay: 0.4s">
+                    <div class="testimonial-text">
+                        "Working in Jonathan's lab has been the most formative experience of my academic career. His mentorship balances rigorous scientific standards with genuine support for developing independent research ideas."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+                        <div class="author-info">
+                            <h4>Michael Rodriguez</h4>
+                            <p>Postdoctoral Fellow</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in" style="transition-delay: 0.5s">
+                    <div class="testimonial-text">
+                        "Dr. Hayes is not only an exceptional researcher but also a dedicated educator who inspires both students and colleagues. His interdisciplinary approach has significantly advanced our department's research agenda."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://randomuser.me/api/portraits/women/68.jpg');"></div>
+                        <div class="author-info">
+                            <h4>Dr. Emma Wilson</h4>
+                            <p>Department Chair, Psychology</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="fade-in">Education & Credentials</h2>
+                <p class="fade-in" style="transition-delay: 0.2s">Academic background and professional qualifications.</p>
+            </div>
+            <div class="education-grid">
+                <div class="education-item fade-in" style="transition-delay: 0.3s">
+                    <div class="education-icon"><i class="fas fa-university"></i></div>
+                    <h3>PhD in Cognitive Neuroscience</h3>
+                    <p>Harvard University</p>
+                    <p>2005-2010</p>
+                </div>
+                <div class="education-item fade-in" style="transition-delay: 0.4s">
+                    <div class="education-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>MSc in Experimental Psychology</h3>
+                    <p>University of Cambridge</p>
+                    <p>2003-2005</p>
+                </div>
+                <div class="education-item fade-in" style="transition-delay: 0.5s">
+                    <div class="education-icon"><i class="fas fa-book"></i></div>
+                    <h3>BA in Psychology</h3>
+                    <p>Yale University</p>
+                    <p>1999-2003</p>
+                </div>
+                <div class="education-item fade-in" style="transition-delay: 0.6s">
+                    <div class="education-icon"><i class="fas fa-award"></i></div>
+                    <h3>Professional Memberships</h3>
+                    <p>Society for Neuroscience</p>
+                    <p>Cognitive Neuroscience Society</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="fade-in">Interested in Collaboration?</h2>
+            <p class="fade-in" style="transition-delay: 0.2s">I'm always open to discussing research opportunities, speaking engagements, or academic collaborations.</p>
+            <button class="cta-button fade-in" style="transition-delay: 0.4s">Contact Me</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column fade-in">
+                    <h3>Dr. Jonathan Hayes</h3>
+                    <p>Professor of Cognitive Neuroscience<br>Stanford University</p>
+                    <div class="social-icons">
+                        <div class="social-icon"><i class="fab fa-google-scholar"></i></div>
+                        <div class="social-icon"><i class="fab fa-researchgate"></i></div>
+                        <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    </div>
+                </div>
+                <div class="footer-column fade-in" style="transition-delay: 0.1s">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">Publications</a></li>
+                        <li><a href="#">Teaching</a></li>
+                        <li><a href="#">CV</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in" style="transition-delay: 0.2s">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Lab Website</a></li>
+                        <li><a href="#">Course Materials</a></li>
+                        <li><a href="#">Publication List</a></li>
+                        <li><a href="#">Data & Code</a></li>
+                        <li><a href="#">Student Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column fade-in" style="transition-delay: 0.3s">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> j.hayes@stanford.edu</li>
+                        <li><i class="fas fa-phone"></i> (650) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jordan Hall, Room 420<br>Stanford, CA 94305</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright fade-in" style="transition-delay: 0.4s">
+                <p>&copy; 2023 Dr. Jonathan Hayes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation observer
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            fadeElements.forEach(element => {
+                fadeInObserver.observe(element);
+            });
+
+            // Button interactions
+            const buttons = document.querySelectorAll('.cta-button');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Thank you for your interest! I will respond to your inquiry shortly.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
